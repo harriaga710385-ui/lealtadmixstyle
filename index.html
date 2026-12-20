@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Lealtad · Mix Style Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0c0b09; --panel:#161410; --panel2:#1d1a15; --line:#3a3223;
+    --gold:#c9a45c; --gold2:#e6c987; --cream:#f4ecdc; --muted:#b8ab90;
+    --green:#2f9e5f; --green-d:#257a48; --red:#e0655a; --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--cream);
+    font-family:"Archivo",system-ui,-apple-system,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input{font:inherit}
+  button{min-height:48px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+
+  header{text-align:center;padding:38px 18px 8px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .brand{font-family:"Marcellus",serif;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.14em;margin:0;color:var(--cream);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .brand span{color:var(--gold)}
+  .sub{letter-spacing:.42em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin:10px 0 0;font-weight:600}
+  .rule{width:120px;height:1px;background:var(--gold);margin:20px auto 0;opacity:.7;transition:width .25s ease}
+  .conexion{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid var(--line);
+    color:var(--muted);border-radius:999px;padding:7px 14px;font-size:.82rem}
+  .conexion .dot{width:9px;height:9px;border-radius:50%;background:#8a7a55;flex:0 0 auto}
+  .conexion.ok .dot{background:var(--green)}
+  .conexion.err .dot{background:var(--red)}
+
+  .premio{margin:26px auto 0;max-width:760px;text-align:center;
+    background:linear-gradient(160deg,#221c11,#161410 60%);border:1px solid var(--gold);
+    border-radius:var(--radius);padding:26px 22px}
+  .premio h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(1.5rem,4.5vw,2.2rem);margin:0;line-height:1.25}
+  .premio h1 b{color:var(--gold2);font-weight:400}
+  .premio p{color:var(--muted);margin:12px auto 0;max-width:560px;line-height:1.55}
+  .premio .tope{color:var(--cream);font-weight:700}
+
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 0}
+  .paso{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .paso .num{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);
+    display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+  .paso h2{font-size:1rem;margin:0 0 6px}
+  .paso p{color:var(--muted);font-size:.92rem;line-height:1.5;margin:0}
+
+  .cols{display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:18px;margin-top:22px;align-items:start}
+  section.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel > h2{font-family:"Marcellus",serif;font-weight:400;letter-spacing:.06em;font-size:1.35rem;margin:0}
+  .panel .hint{color:var(--muted);font-size:.92rem;line-height:1.55;margin:8px 0 18px}
+  label{display:block;font-size:.85rem;font-weight:600;color:var(--gold2);margin:14px 0 6px}
+  input{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:#0f0e0b;color:var(--cream);padding:12px 14px;font-size:1rem;outline:none}
+  input:focus{border-color:var(--gold)}
+  .btn{width:100%;border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:1rem;margin-top:18px}
+  .btn-gold{background:var(--gold);color:#171307}
+  .btn-gold:hover{background:var(--gold2)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:var(--green-d)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  .btn-canje{background:#b45309;color:#fff;box-shadow:inset 0 0 0 1px #d97706}
+  .btn-canje:hover{background:#92400e}
+  .btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#0b2e1a;
+    text-decoration:none;min-height:56px;font-size:1.02rem}
+  .btn-wa:hover{background:#1fbd59}
+  .btn-wa svg{width:24px;height:24px;fill:#0b2e1a;flex:0 0 auto}
+  .comprobante-hint{color:var(--muted);font-size:.86rem;line-height:1.5;margin:10px 2px 0;text-align:center}
+  .sello-compartir{margin-top:18px;text-align:center}
+  .sello-compartir img{display:block;width:min(100%,340px);height:auto;margin:0 auto;
+    border:1px solid var(--line);border-radius:14px}
+  .sello-compartir .btn{margin-top:14px}
+  .sello-compartir p{color:var(--muted);font-size:.86rem;line-height:1.5;margin:10px 2px 0}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-row .btn{margin-top:12px}
+  .msg{display:none;border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.5;margin-top:16px}
+  .msg.ok{display:block;background:#12271a;border:1px solid #245c38;color:#b9e8c9}
+  .msg.err{display:block;background:#2b1614;border:1px solid #6b2d27;color:#f3c1bb}
+  .msg.warn{display:block;background:#2a2110;border:1px solid #6b551f;color:#f0dcab}
+
+  .tarjeta{margin-top:20px;border:1px solid var(--gold);border-radius:20px;padding:22px;
+    background:radial-gradient(120% 160% at 0% 0%,#2a2213 0%,#171410 55%)}
+  .tarjeta .t-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .tarjeta .t-brand{font-family:"Marcellus",serif;letter-spacing:.18em;font-size:.95rem;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;padding:10px 6px;margin:-10px -6px}
+  .tarjeta .t-brand span{color:var(--gold)}
+  .folio{color:var(--muted);font-size:.82rem;letter-spacing:.08em}
+  .cliente-nombre{font-size:1.25rem;font-weight:800;margin:14px 0 2px}
+  .cliente-wa{color:var(--muted);font-size:.9rem;margin:0}
+  .t-nota{color:var(--gold2);font-size:.88rem;line-height:1.5;margin:10px 0 0}
+  .sellos{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px 0 8px}
+  .sello{aspect-ratio:1;border-radius:50%;border:1.5px dashed #6b5a33;display:grid;place-items:center;
+    color:#6b5a33;font-weight:800;font-size:.95rem;background:rgba(0,0,0,.25)}
+  .sello.lleno{border-style:solid;border-color:var(--gold);background:var(--gold);color:#171307;
+    box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+  .sello.premio-sello{border-color:var(--gold);color:var(--gold2);font-size:.62rem;letter-spacing:.02em;text-align:center;line-height:1.1;padding:2px}
+  .sello.premio-sello.lleno{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 4px rgba(47,158,95,.22)}
+  .conteo{text-align:center;color:var(--muted);font-size:.92rem;margin:10px 0 0}
+  .conteo b{color:var(--cream)}
+  .qr-box{display:flex;gap:18px;align-items:center;margin-top:20px;background:#f7f2e6;border-radius:14px;padding:16px;color:#221c10}
+  .qr-box #qr{flex:0 0 auto;width:118px;height:118px;display:grid;place-items:center}
+  .qr-box #qr img,.qr-box #qr canvas,.qr-box #qr svg{width:118px;height:118px;display:block}
+  .qr-box h3{margin:0 0 6px;font-size:1rem}
+  .qr-box p{margin:0;font-size:.88rem;line-height:1.5;color:#5c5138}
+  .qr-folio{font-weight:800;letter-spacing:.06em;margin-top:8px !important;color:#221c10 !important}
+
+  .cupon{display:none;margin-top:20px;border:1.5px dashed var(--green);border-radius:16px;padding:20px;background:#101d14;text-align:center}
+  .cupon.visible{display:block}
+  .cupon h3{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:1.4rem;color:#b9e8c9}
+  .cupon p{color:var(--muted);line-height:1.55;margin:10px 0 0}
+  .cupon .codigo{font-size:1.3rem;font-weight:800;letter-spacing:.12em;color:var(--cream);margin-top:12px}
+  .calc{margin-top:18px;text-align:left}
+  .calc .fila{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.96rem}
+  .calc .fila:last-child{border-bottom:0;font-weight:800;font-size:1.08rem}
+  .calc .desc{color:#8fd6a8;font-weight:700}
+
+  .clave-info{background:#0f0e0b;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-size:.9rem;color:var(--muted);line-height:1.55}
+  .clave-info b{color:var(--gold2)}
+  .historial{margin-top:22px}
+  .historial h3{font-size:.95rem;margin:0 0 10px;color:var(--gold2)}
+  .historial ul{list-style:none;margin:0;padding:0}
+  .historial li{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;
+    border-bottom:1px solid var(--line);font-size:.92rem}
+  .historial li span:last-child{color:var(--muted);white-space:nowrap}
+  .historial .vacio{color:var(--muted);font-size:.92rem}
+  .historial .pendiente{color:#f0dcab}
+
+  .candados{margin-top:22px}
+  .candados h2{font-family:"Marcellus",serif;font-weight:400;letter-spacing:.06em;font-size:1.35rem;text-align:center;margin:0 0 6px}
+  .candados > p{text-align:center;color:var(--muted);margin:0 auto 18px;max-width:620px;line-height:1.55}
+  .cand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cand{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .cand svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cand h3{margin:12px 0 6px;font-size:1rem}
+  .cand p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0}
+
+  footer{text-align:center;margin-top:34px;color:var(--muted);font-size:.92rem;line-height:1.6}
+  footer a{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;
+    font-weight:800;border-radius:12px;padding:14px 22px;min-height:52px;margin-bottom:14px}
+  footer .nota{font-size:.82rem;max-width:560px;margin:0 auto}
+
+  @media (max-width:820px){
+    .cols{grid-template-columns:1fr}
+    .pasos,.cand-grid{grid-template-columns:1fr}
+    .sellos{gap:6px}
+    .qr-box{flex-direction:column;text-align:center}
+    .btn-row{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="brand">MIX <span>STYLE</span></p>
+    <p class="sub">Boutique · Tarjeta de lealtad</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="premio">
+    <h1>Cada compra suma <b>1 sello</b>.<br>Con <b>7 sellos</b> ganas <b>30% de descuento</b> en tu siguiente compra.</h1>
+    <p>Descuento máximo de <span class="tope">$500</span> por premio. Sin tarjeta física: tu tarjeta vive en tu celular, ligada a tu WhatsApp.</p>
+  </div>
+
+
+  <div class="cols">
+
+    <!-- CLIENTE -->
+    <section class="panel" aria-labelledby="h-cliente">
+      <h2 id="h-cliente">Tu tarjeta de lealtad</h2>
+      <p class="hint" id="hint-cliente">Regístrate con tu nombre y tu WhatsApp, o abre tu tarjeta si ya estás registrado. Tu WhatsApp es tu tarjeta: ahí se guardan tus sellos.</p>
+
+      <form id="form-registro" novalidate>
+        <label for="nombre" id="label-nombre">Tu nombre</label>
+        <input id="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre">
+        <label for="whatsapp" id="label-whatsapp">WhatsApp (10 dígitos)</label>
+        <input id="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej. 9621234567" maxlength="14">
+        <button class="btn btn-gold" type="submit" id="btn-registro">Crear o abrir mi tarjeta</button>
+      </form>
+      <div class="msg" id="msg-registro" role="status"></div>
+
+      <div class="tarjeta" id="tarjeta" hidden>
+        <div class="t-head">
+          <span class="t-brand">MIX <span>STYLE</span> · LEALTAD</span>
+          <span class="folio" id="t-folio"></span>
+        </div>
+        <p class="cliente-nombre" id="t-nombre"></p>
+        <p class="cliente-wa" id="t-wa"></p>
+        <p class="t-nota" id="t-nota" hidden></p>
+        <div class="sellos" id="sellos" aria-label="Sellos acumulados"></div>
+        <p class="conteo" id="conteo"></p>
+
+        <div class="qr-box">
+          <div id="qr" aria-hidden="true"></div>
+          <div>
+            <h3>Muestra este código al pagar</h3>
+            <p>Muéstralo en tienda al pagar y te suman tu sello.</p>
+            <p class="qr-folio" id="qr-folio"></p>
+          </div>
+        </div>
+
+        <div id="comprobante-box">
+          <a class="btn btn-wa" id="btn-comprobante" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+            Enviar comprobante de registro
+          </a>
+          <p class="comprobante-hint" id="comprobante-hint">Abre directo el chat de WhatsApp al 962 383 3335 con tu nombre, tu número y tu folio ya escritos, para que el negocio te registre. La imagen de tu tarjeta se descarga para adjuntarla en ese mismo chat.</p>
+        </div>
+
+        <div class="cupon" id="cupon">
+          <h3>Premio desbloqueado</h3>
+          <p><b>30% de descuento</b> en tu siguiente compra, hasta <b>$500</b>. Muestra este código en tienda o por WhatsApp; se usa una sola vez.</p>
+          <p class="codigo" id="cupon-codigo"></p>
+          <div class="calc">
+            <label for="monto">¿De cuánto será tu siguiente compra?</label>
+            <input id="monto" type="number" inputmode="decimal" min="0" placeholder="Ej. 1200">
+            <div class="fila"><span>Compra</span><span id="c-compra">$0</span></div>
+            <div class="fila"><span>Descuento 30% (tope $500)</span><span class="desc" id="c-desc">−$0</span></div>
+            <div class="fila"><span>Pagas</span><span id="c-total">$0</span></div>
+          </div>
+        </div>
+
+        <button class="btn btn-ghost" type="button" id="btn-actualizar">Actualizar mis sellos</button>
+      </div>
+    </section>
+
+  </div>
+
+
+
+  <section class="panel" id="negocio" hidden style="max-width:640px;margin:18px auto 0" aria-labelledby="h-negocio">
+    <h2 id="h-negocio">Vista del negocio</h2>
+
+    <div id="negocio-login">
+      <p class="hint">Solo para el negocio. Pon la clave para sumar sellos y canjear premios.</p>
+      <label for="clave">Clave del negocio</label>
+      <input id="clave" type="password" inputmode="numeric" placeholder="••••" maxlength="12" autocomplete="off">
+      <button class="btn btn-green" type="button" id="btn-entrar">Entrar</button>
+      <div class="msg" id="msg-login" role="status"></div>
+    </div>
+
+    <div id="negocio-panel" hidden>
+      <p class="hint">Ingresa arriba el número del cliente a sumar el sello para abrir su tarjeta. Cada sello y cada canje se registra con tu clave.</p>
+      <button class="btn btn-green" type="button" id="btn-sello">Confirmar compra · Sumar 1 sello</button>
+      <button class="btn btn-canje" type="button" id="btn-canje">Canjear premio 30%</button>
+      <div class="msg" id="msg-negocio" role="status"></div>
+      <div class="sello-compartir" id="sello-compartir" hidden>
+        <img id="sello-confirmado-img" alt="Imagen de sello confirmado lista para compartir">
+        <button class="btn btn-wa" type="button" id="btn-compartir-sello">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Compartir imagen de sello confirmado
+        </button>
+        <p id="sello-compartir-hint">Se comparte solo esta imagen. Elige el número de WhatsApp del cliente para enviársela.</p>
+      </div>
+      <div class="historial">
+        <h3>Historial de la tarjeta</h3>
+        <ul id="historial"><li class="vacio" style="border:0">Ingresa el número del cliente para ver sus movimientos.</li></ul>
+      </div>
+      <button class="btn btn-ghost" type="button" id="btn-bloquear">Bloquear vista del negocio</button>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://wa.me/529621302568?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20tarjeta%20de%20lealtad%20de%20Mix%20Style%20Boutique" target="_blank" rel="noopener">
+      Preguntar por WhatsApp · 962 130 2568
+    </a>
+    <p class="nota">Guarda este enlace en tu celular: con tu WhatsApp abres tu tarjeta cuando quieras. Al comprar, muestra tu código en tienda para que te sumen tu sello.</p>
+  </footer>
+
+</div>
+
+<script>
+/* Generador QR: qrcode-generator de Kazuhiko Arase (licencia MIT), incrustado para que el código se genere en el celular sin depender de red. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+</script>
+<script>
+(function(){
+  "use strict";
+  var META = 7, TOPE = 500, PCT = 0.30;
+  var SHEET_ID = "1UjnWlilfCg9pcpH8u3N7FOPzg1cHcIVj30NEzx8ZjeM";
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSej96dR0M2OrB6jJRqT6yulPsC1Uvo0pzAtQjEZNHbewIeOiA/formResponse";
+  var ENTRY = { nombre:"entry.271447791", whatsapp:"entry.409028441", tipo:"entry.126679177", detalle:"entry.605503093" };
+  /* WhatsApp que recibe el comprobante de registro. En esta prueba es el
+     número de Héctor (962 383 3335); ya en real se cambia aquí por el
+     WhatsApp del negocio (962 130 2568). */
+  var WA_COMPROBANTE = "529623833335";
+
+  var clientes = [];      // filas de Registros
+  var movimientos = [];   // filas de Movimientos
+  var actual = null;      // tarjeta abierta
+  var pendientes = [];    // movimientos enviados en esta sesión, aún no reflejados
+  var ocupado = false;
+  var claveNegocio = null; // solo en memoria, tras entrar con la clave
+  var modoNegocio = false; // vista del negocio abierta: arriba solo se pide el número del cliente
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return "$" + Math.round(n).toLocaleString("es-MX"); };
+  var espera = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+
+  function normWA(v){
+    var d = String(v == null ? "" : v).replace(/\D/g, "");
+    if (d.length === 12 && d.indexOf("52") === 0) d = d.slice(2);
+    return d;
+  }
+  function normKey(s){
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+
+  /* ---------- Lectura de la hoja (gviz CSV) ---------- */
+  function parseCSV(texto){
+    var filas = [], fila = [], campo = "", enComillas = false, i, c;
+    for (i = 0; i < texto.length; i++){
+      c = texto[i];
+      if (enComillas){
+        if (c === '"'){
+          if (texto[i+1] === '"'){ campo += '"'; i++; } else enComillas = false;
+        } else campo += c;
+      } else if (c === '"') enComillas = true;
+      else if (c === ","){ fila.push(campo); campo = ""; }
+      else if (c === "\n"){ fila.push(campo); filas.push(fila); fila = []; campo = ""; }
+      else if (c !== "\r") campo += c;
+    }
+    if (campo !== "" || fila.length){ fila.push(campo); filas.push(fila); }
+    return filas.filter(function(f){ return f.some(function(x){ return String(x).trim() !== ""; }); });
+  }
+  function filasAObjetos(filas){
+    if (!filas.length) return [];
+    var head = filas[0].map(normKey);
+    return filas.slice(1).map(function(f){
+      var o = {};
+      head.forEach(function(h, i){ o[h] = (f[i] == null ? "" : String(f[i]).trim()); });
+      return o;
+    });
+  }
+  function fetchConTimeout(url, ms){
+    if (typeof AbortController === "undefined") return fetch(url, { cache: "no-store" });
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, ms);
+    return fetch(url, { cache: "no-store", signal: ctrl.signal }).then(function(r){
+      clearTimeout(timer); return r;
+    }, function(e){ clearTimeout(timer); throw e; });
+  }
+  function leerPestanaCSV(nombre){
+    var url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+      "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(nombre) + "&_=" + Date.now();
+    return fetchConTimeout(url, 9000).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(t){ return filasAObjetos(parseCSV(t)); });
+  }
+  /* Respaldo sin fetch (webviews que bloquean la conexión): gviz JSONP. */
+  function leerPestanaJSONP(nombre){
+    return new Promise(function(resolve, reject){
+      var cb = "__lealtadCb" + Math.floor(Math.random() * 1e9);
+      var script = document.createElement("script");
+      var timer = setTimeout(function(){ limpiar(); reject(new Error("timeout")); }, 12000);
+      function limpiar(){
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cb] = function(resp){
+        limpiar();
+        try {
+          var tabla = resp && resp.table;
+          if (!tabla || !tabla.cols) throw new Error("sin tabla");
+          var head = tabla.cols.map(function(c){ return normKey(c.label || ""); });
+          var filas = (tabla.rows || []).map(function(row){
+            var o = {};
+            head.forEach(function(h, i){
+              var celda = row.c && row.c[i];
+              o[h] = !celda ? "" : String(celda.f != null ? celda.f : (celda.v != null ? celda.v : "")).trim();
+            });
+            return o;
+          });
+          resolve(filas);
+        } catch (e) { reject(e); }
+      };
+      script.onerror = function(){ limpiar(); reject(new Error("jsonp")); };
+      script.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+        "/gviz/tq?tqx=out:json;responseHandler:" + cb + "&headers=1&sheet=" +
+        encodeURIComponent(nombre) + "&_=" + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+  function leerPestana(nombre){
+    return leerPestanaCSV(nombre).catch(function(){
+      return espera(700).then(function(){ return leerPestanaCSV(nombre); });
+    }).catch(function(){ return leerPestanaJSONP(nombre); });
+  }
+  function clienteDeFila(o){
+    return {
+      folio: o.folio || "",
+      nombre: o.nombre || "",
+      wa: normWA(o.whatsapp),
+      sellos: Math.max(0, parseInt(o.sellos, 10) || 0),
+      premios: Math.max(0, parseInt(o["premios canjeados"], 10) || 0),
+      fecha: o["fecha registro"] || "",
+      ultimo: o["ultimo movimiento"] || "",
+      pendiente: false
+    };
+  }
+  /* Sincronización: cada registro, sello y canje se envía al formulario y
+     cae en «Respuestas de formulario 1». Esa pestaña es la fuente de verdad:
+     la página la lee directo y aplica las mismas reglas que las fórmulas de
+     Movimientos y Registros (un registro por WhatsApp, un sello repetido por
+     reintento no cuenta dos veces y el canje solo procede con los 7 sellos),
+     así la tarjeta se sincroniza en cuanto cae la respuesta, sin esperar a
+     que las fórmulas de las otras pestañas recalculen. Si esa lectura falla,
+     se usan Registros y Movimientos como respaldo. */
+  function procesarRespuestas(filas){
+    var porWA = {}, lista = [], movs = [], foliosUsados = {};
+    filas.forEach(function(f){
+      var wa = normWA(f.whatsapp);
+      var tipo = normKey(f.tipo);
+      var detalle = String(f.detalle || "");
+      var fecha = String(f["marca temporal"] || "");
+      if (wa.length !== 10) return;
+      var c = porWA[wa];
+      if (tipo === "registro"){
+        if (c) return;
+        var mFolio = /MSB-\d+/.exec(detalle);
+        var folio = (mFolio && !foliosUsados[mFolio[0]]) ? mFolio[0] : null;
+        if (!folio){
+          var n = String(lista.length + 1);
+          while (n.length < 4) n = "0" + n;
+          folio = "MSB-" + n;
+        }
+        foliosUsados[folio] = true;
+        c = { folio: folio, nombre: String(f.nombre || ""), wa: wa, sellos: 0,
+              premios: 0, fecha: fecha, ultimo: fecha, pendiente: false };
+        porWA[wa] = c; lista.push(c);
+        movs.push({ fecha: fecha, folio: folio, whatsapp: wa, tipo: "Registro",
+                    detalle: detalle, "sellos despues": "0", nombre: c.nombre });
+      } else if (tipo === "sello"){
+        if (!c || c.sellos >= META) return;
+        var mAntes = /Sellos antes: (\d+)/.exec(detalle);
+        if (mAntes && parseInt(mAntes[1], 10) !== c.sellos) return;
+        c.sellos++; c.ultimo = fecha;
+        movs.push({ fecha: fecha, folio: c.folio, whatsapp: wa, tipo: "Sello",
+                    detalle: detalle, "sellos despues": String(c.sellos),
+                    nombre: String(f.nombre || c.nombre) });
+      } else if (tipo === "canje"){
+        if (!c || c.sellos < META) return;
+        c.sellos -= META; c.premios++; c.ultimo = fecha;
+        movs.push({ fecha: fecha, folio: c.folio, whatsapp: wa, tipo: "Canje",
+                    detalle: detalle, "sellos despues": String(c.sellos),
+                    nombre: String(f.nombre || c.nombre) });
+      }
+    });
+    return { clientes: lista, movimientos: movs };
+  }
+  /* En el respaldo, los sellos se cuentan desde Movimientos (la misma
+     fuente de la que la fórmula de Registros saca su columna Sellos). */
+  function recomputarDesdeMovimientos(){
+    clientes.forEach(function(c){
+      var suyos = movimientos.filter(function(m){ return normWA(m.whatsapp) === c.wa; });
+      if (!suyos.length) return;
+      var sellos = 0, premios = 0;
+      suyos.forEach(function(m){
+        var tipo = normKey(m.tipo);
+        if (tipo === "sello" && sellos < META) sellos++;
+        else if (tipo === "canje"){ sellos = Math.max(0, sellos - META); premios++; }
+        if (m.fecha) c.ultimo = m.fecha;
+      });
+      c.sellos = sellos;
+      c.premios = premios;
+    });
+  }
+  function cargarHoja(){
+    return leerPestana("Respuestas de formulario 1").then(function(filas){
+      var datos = procesarRespuestas(filas);
+      if (!datos.clientes.length) throw new Error("sin-respuestas");
+      clientes = datos.clientes;
+      movimientos = datos.movimientos;
+      marcarConexion(true);
+      return clientes;
+    }).catch(function(){
+      return Promise.all([
+        leerPestana("Registros"),
+        leerPestana("Movimientos").catch(function(){ return []; })
+      ]).then(function(res){
+        clientes = res[0].map(clienteDeFila).filter(function(c){ return c.wa; });
+        movimientos = res[1].filter(function(m){ return normWA(m.whatsapp); });
+        recomputarDesdeMovimientos();
+        marcarConexion(true);
+        return clientes;
+      }).catch(function(e){
+        marcarConexion(false);
+        throw e;
+      });
+    });
+  }
+  function leerClave(){
+    return leerPestana("Configuracion").then(function(filas){
+      for (var i = 0; i < filas.length; i++){
+        if (normKey(filas[i].dato).indexOf("clave") !== -1) return String(filas[i].valor || "").trim();
+      }
+      return "";
+    });
+  }
+  function marcarConexion(ok){ /* vista del cliente: sin aviso interno */ }
+
+  /* ---------- Escritura de movimientos (Google Form) ---------- */
+  function enviarMovimiento(nombre, wa, tipo, detalle){
+    var body = new URLSearchParams();
+    body.set(ENTRY.nombre, nombre);
+    body.set(ENTRY.whatsapp, wa);
+    body.set(ENTRY.tipo, tipo);
+    body.set(ENTRY.detalle, detalle);
+    body.set("fvv", "1");
+    body.set("pageHistory", "0");
+    var envio = fetch(FORM_URL, { method: "POST", mode: "no-cors", body: body });
+    return Promise.race([envio, espera(15000)]);
+  }
+
+  function buscarPorWA(wa){
+    for (var i = 0; i < clientes.length; i++) if (clientes[i].wa === wa) return clientes[i];
+    return null;
+  }
+  function siguienteFolio(){
+    var max = 0;
+    clientes.forEach(function(c){
+      var m = /(\d+)\s*$/.exec(c.folio || "");
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    var n = String(max + 1);
+    while (n.length < 4) n = "0" + n;
+    return "MSB-" + n;
+  }
+  function mostrar(el, tipo, texto){ el.className = "msg " + tipo; el.textContent = texto; }
+  function limpiar(el){ el.className = "msg"; el.textContent = ""; }
+  function setOcupado(v, btn, texto){
+    ocupado = v;
+    ["btn-registro","btn-actualizar","btn-entrar","btn-sello","btn-canje","btn-compartir-sello"].forEach(function(id){
+      var b = $(id); if (b) b.disabled = v;
+    });
+    if (btn && texto) btn.textContent = texto;
+  }
+
+  /* ---------- Comprobante de registro por WhatsApp ----------
+     Al generarse la tarjeta (QR + folio) se habilita el botón
+     «Enviar comprobante de registro»: enlaza directo al chat de
+     WhatsApp del número que recibe el comprobante (en la prueba,
+     Héctor; en real, el negocio), sin menú de compartir ni elección
+     de destinatario. El mensaje ya lleva el nombre, el WhatsApp y el
+     número de tarjeta del cliente, para que el negocio vea qué número
+     manda su cupón y lo registre manualmente desde su vista. Como
+     WhatsApp no permite adjuntar la imagen desde el enlace, la imagen
+     de la tarjeta se descarga para adjuntarla en ese mismo chat. */
+  var comprobanteURL = null, comprobanteBlob = null, comprobanteNombre = "", comprobanteToken = 0;
+  function textoComprobante(){
+    return "Hola, este es mi comprobante de registro de la tarjeta de lealtad de Mix Style Boutique.\n" +
+      "Nombre: " + actual.nombre + "\n" +
+      "WhatsApp: " + actual.wa + "\n" +
+      "Número de tarjeta: " + actual.folio + "\n" +
+      "Favor de confirmar el ingreso de mi registro y de mi sello.";
+  }
+  function codigoQR(){
+    if (typeof qrcode !== "function") return null;
+    var codigo = qrcode(0, "M");
+    codigo.addData("MIX STYLE BOUTIQUE LEALTAD " + actual.folio + " WA " + actual.wa);
+    codigo.make();
+    return codigo;
+  }
+  /* Imagen de la tarjeta lista para adjuntar en WhatsApp. Se prepara en
+     cuanto se pinta la tarjeta, para que la descarga salga al instante
+     al tocar el botón, sin frenar la apertura del chat. */
+  function prepararComprobante(){
+    var token = ++comprobanteToken;
+    if (!actual || !document.createElement("canvas").toBlob) return;
+    var c = document.createElement("canvas");
+    c.width = 960; c.height = 1420;
+    var x = c.getContext("2d");
+    if (!x) return;
+    x.fillStyle = "#14110c"; x.fillRect(0, 0, 960, 1420);
+    x.strokeStyle = "#c9a45c"; x.lineWidth = 3;
+    x.strokeRect(28, 28, 904, 1364);
+    /* La imagen es la tarjeta tal como se ve en la página, con el
+       WhatsApp del cliente bien visible: el negocio la recibe, ve qué
+       número manda su cupón y lo registra manualmente desde su vista. */
+    x.textAlign = "left";
+    x.fillStyle = "#f4ecdc";
+    x.font = "56px Marcellus, serif";
+    x.fillText("MIX STYLE · LEALTAD", 90, 135);
+    x.fillStyle = "#b8ab90";
+    x.font = "400 38px Archivo, sans-serif";
+    x.fillText("Folio " + actual.folio, 90, 200);
+
+    var tamNombre = 78;
+    x.font = "800 " + tamNombre + "px Archivo, sans-serif";
+    while (x.measureText(actual.nombre).width > 780 && tamNombre > 34){
+      tamNombre -= 4;
+      x.font = "800 " + tamNombre + "px Archivo, sans-serif";
+    }
+    x.fillStyle = "#f4ecdc";
+    x.fillText(actual.nombre, 90, 295);
+    x.font = "800 54px Archivo, sans-serif";
+    x.fillStyle = "#e6c987";
+    x.fillText("WhatsApp " + actual.wa.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3"), 90, 375);
+
+    /* Sellos: llenos en dorado, el séptimo es el premio. */
+    var cy = 485, paso = 112, i;
+    x.textAlign = "center";
+    for (i = 1; i <= META; i++){
+      var cx = 138 + paso * (i - 1), lleno = i <= actual.sellos;
+      x.beginPath(); x.arc(cx, cy, 48, 0, Math.PI * 2);
+      if (lleno){ x.fillStyle = (i === META) ? "#2f9e5f" : "#c9a45c"; x.fill(); }
+      else { x.strokeStyle = "#6b5a33"; x.lineWidth = 3; x.setLineDash([8, 7]); x.stroke(); x.setLineDash([]); }
+      x.fillStyle = lleno ? "#171307" : (i === META ? "#e6c987" : "#8a7a55");
+      if (i === META){
+        x.font = "800 27px Archivo, sans-serif";
+        x.fillText("30%", cx, cy - 2);
+        x.fillText("OFF", cx, cy + 30);
+      } else {
+        x.font = "800 42px Archivo, sans-serif";
+        x.fillText(String(i), cx, cy + 15);
+      }
+    }
+    x.textAlign = "left";
+    x.fillStyle = "#f4ecdc";
+    x.font = "800 44px Archivo, sans-serif";
+    x.fillText(actual.sellos + " de " + META + " sellos", 90, 600);
+
+    /* Caja crema con el QR, igual que en la página. */
+    x.fillStyle = "#f7f2e6";
+    if (x.roundRect){ x.beginPath(); x.roundRect(90, 645, 780, 640, 36); x.fill(); }
+    else x.fillRect(90, 645, 780, 640);
+    var qrLado = 340, qrX = (960 - qrLado) / 2, qrY = 680;
+    x.fillStyle = "#ffffff";
+    x.fillRect(qrX, qrY, qrLado, qrLado);
+    x.textAlign = "center";
+    try {
+      var codigo = codigoQR();
+      if (!codigo) throw new Error("sin QR");
+      var n = codigo.getModuleCount(), celda = qrLado / (n + 4), r, col;
+      x.fillStyle = "#000000";
+      for (r = 0; r < n; r++) for (col = 0; col < n; col++)
+        if (codigo.isDark(r, col))
+          x.fillRect(qrX + (col + 2) * celda, qrY + (r + 2) * celda, Math.ceil(celda), Math.ceil(celda));
+    } catch (e) {
+      x.fillStyle = "#221c10";
+      x.font = "800 54px Archivo, sans-serif";
+      x.fillText(actual.folio, 480, qrY + qrLado / 2 + 18);
+    }
+    x.fillStyle = "#221c10";
+    x.font = "800 46px Archivo, sans-serif";
+    x.fillText("Muestra este código al pagar", 480, 1100);
+    x.fillStyle = "#5c5138";
+    x.font = "400 34px Archivo, sans-serif";
+    x.fillText("Muéstralo en tienda al pagar y te suman tu sello.", 480, 1155);
+    x.fillStyle = "#221c10";
+    x.font = "800 50px Archivo, sans-serif";
+    x.fillText(actual.folio, 480, 1240);
+
+    x.fillStyle = "#b8ab90";
+    x.font = "400 32px Archivo, sans-serif";
+    x.fillText("Comprobante de registro · Mix Style Boutique", 480, 1355);
+
+    var nombreArchivo = "comprobante-" + actual.folio + ".png";
+    c.toBlob(function(blob){
+      if (!blob || token !== comprobanteToken) return;
+      if (comprobanteURL) URL.revokeObjectURL(comprobanteURL);
+      comprobanteBlob = blob;
+      comprobanteURL = URL.createObjectURL(blob);
+      comprobanteNombre = nombreArchivo;
+    }, "image/png");
+  }
+
+  /* ---------- Imagen de sello confirmado para compartir ----------
+     Solo se habilita cuando el negocio confirma un sello y ya se
+     reflejó en la tarjeta. La imagen lleva únicamente esa
+     confirmación («Sello confirmado. Juan lleva 3 de 7.»), sin la
+     tarjeta ni el QR de arriba. Al compartirla, el negocio elige en
+     WhatsApp el número del cliente al que se la envía. */
+  var selloConfirmado = null;   // { nombre, wa, sellos } de la última confirmación
+  var selloImgBlob = null, selloImgURL = null, selloImgNombre = "";
+  function ocultarCompartirSello(){
+    selloConfirmado = null;
+    selloImgBlob = null;
+    if (selloImgURL){ URL.revokeObjectURL(selloImgURL); selloImgURL = null; }
+    var caja = $("sello-compartir");
+    if (caja) caja.hidden = true;
+    var img = $("sello-confirmado-img");
+    if (img) img.removeAttribute("src");
+  }
+  function mostrarCompartirSello(cliente){
+    ocultarCompartirSello();
+    selloConfirmado = { nombre: cliente.nombre, wa: cliente.wa, sellos: cliente.sellos };
+    var c = document.createElement("canvas");
+    c.width = 960; c.height = 1000;
+    var x = c.getContext("2d");
+    if (!x) return;
+    x.fillStyle = "#14110c"; x.fillRect(0, 0, 960, 1000);
+    x.strokeStyle = "#c9a45c"; x.lineWidth = 3;
+    x.strokeRect(28, 28, 904, 944);
+    x.textAlign = "center";
+
+    x.fillStyle = "#c9a45c";
+    x.font = "600 34px Archivo, sans-serif";
+    try { x.letterSpacing = "8px"; } catch (e) {}
+    x.fillText("MIX STYLE BOUTIQUE", 480, 122);
+    try { x.letterSpacing = "0px"; } catch (e) {}
+
+    /* Palomita de confirmación. */
+    x.beginPath(); x.arc(480, 272, 78, 0, Math.PI * 2);
+    x.fillStyle = "#2f9e5f"; x.fill();
+    x.strokeStyle = "#ffffff"; x.lineWidth = 17;
+    x.lineCap = "round"; x.lineJoin = "round";
+    x.beginPath();
+    x.moveTo(438, 274); x.lineTo(468, 306); x.lineTo(526, 238);
+    x.stroke();
+
+    x.fillStyle = "#f4ecdc";
+    x.font = "82px Marcellus, serif";
+    x.fillText("Sello confirmado", 480, 468);
+
+    var tamNombre = 72;
+    x.font = "800 " + tamNombre + "px Archivo, sans-serif";
+    while (x.measureText(cliente.nombre).width > 780 && tamNombre > 34){
+      tamNombre -= 4;
+      x.font = "800 " + tamNombre + "px Archivo, sans-serif";
+    }
+    x.fillStyle = "#e6c987";
+    x.fillText(cliente.nombre, 480, 568);
+    x.fillStyle = "#f4ecdc";
+    x.font = "600 54px Archivo, sans-serif";
+    x.fillText("lleva " + cliente.sellos + " de " + META + " sellos", 480, 646);
+
+    var cy = 762, paso = 104, i;
+    for (i = 1; i <= META; i++){
+      var cx = 480 + paso * (i - 4), lleno = i <= cliente.sellos;
+      x.beginPath(); x.arc(cx, cy, 44, 0, Math.PI * 2);
+      if (lleno){ x.fillStyle = (i === META) ? "#2f9e5f" : "#c9a45c"; x.fill(); }
+      else { x.strokeStyle = "#6b5a33"; x.lineWidth = 3; x.setLineDash([8, 7]); x.stroke(); x.setLineDash([]); }
+      x.fillStyle = lleno ? "#171307" : (i === META ? "#e6c987" : "#8a7a55");
+      if (i === META){
+        x.font = "800 25px Archivo, sans-serif";
+        x.fillText("30%", cx, cy - 2);
+        x.fillText("OFF", cx, cy + 28);
+      } else {
+        x.font = "800 40px Archivo, sans-serif";
+        x.fillText(String(i), cx, cy + 14);
+      }
+    }
+
+    if (cliente.sellos >= META){
+      x.fillStyle = "#8fd6a8";
+      x.font = "800 40px Archivo, sans-serif";
+      x.fillText("Premio desbloqueado: 30% en tu siguiente compra", 480, 898);
+    } else {
+      x.fillStyle = "#b8ab90";
+      x.font = "400 34px Archivo, sans-serif";
+      x.fillText("Tarjeta de lealtad", 480, 898);
+    }
+
+    /* Vista previa de la misma imagen que se va a compartir, y el
+       archivo listo para que compartir salga al instante al tocar. */
+    var img = $("sello-confirmado-img");
+    img.alt = "Sello confirmado. " + cliente.nombre + " lleva " +
+      cliente.sellos + " de " + META + " sellos.";
+    try { img.src = c.toDataURL("image/png"); } catch (e) {}
+    selloImgNombre = "sello-confirmado-" + cliente.sellos + "-de-" + META + ".png";
+    if (c.toBlob){
+      var datos = selloConfirmado;
+      c.toBlob(function(blob){
+        if (!blob || selloConfirmado !== datos) return;
+        selloImgBlob = blob;
+        selloImgURL = URL.createObjectURL(blob);
+      }, "image/png");
+    }
+    $("sello-compartir-hint").textContent =
+      "Se comparte solo esta imagen. Elige el número de WhatsApp del cliente para enviársela.";
+    $("sello-compartir").hidden = false;
+  }
+  function descargarSelloConfirmado(){
+    var href = selloImgURL || $("sello-confirmado-img").src;
+    if (!href) return;
+    var a = document.createElement("a");
+    a.href = href;
+    a.download = selloImgNombre || "sello-confirmado.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  /* ---------- Pintar tarjeta e historial ---------- */
+  function pintar(){
+    /* Si la tarjeta abierta ya no es la del sello confirmado (otro
+       cliente u otro conteo), esa imagen ya no se ofrece. */
+    if (selloConfirmado && (!actual || actual.wa !== selloConfirmado.wa ||
+        actual.sellos !== selloConfirmado.sellos)) ocultarCompartirSello();
+    var t = $("tarjeta");
+    if (!actual){ t.hidden = true; pintarHistorial(); return; }
+    t.hidden = false;
+    $("t-folio").textContent = "Folio " + actual.folio;
+    $("t-nombre").textContent = actual.nombre;
+    $("t-wa").textContent = "WhatsApp " + actual.wa.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
+    var nota = $("t-nota");
+    if (actual.pendiente){
+      nota.hidden = false;
+      nota.textContent = "Registro enviado. Tu folio queda confirmado en unos momentos.";
+    } else if (actual.premios > 0){
+      nota.hidden = false;
+      nota.textContent = "Premios canjeados: " + actual.premios + ".";
+    } else nota.hidden = true;
+
+    var caja = $("sellos"); caja.innerHTML = "";
+    for (var i = 1; i <= META; i++){
+      var d = document.createElement("div");
+      var esPremio = (i === META);
+      d.className = "sello" + (esPremio ? " premio-sello" : "") + (i <= actual.sellos ? " lleno" : "");
+      d.textContent = esPremio ? "30% OFF" : i;
+      caja.appendChild(d);
+    }
+    if (actual.sellos >= META){
+      $("conteo").innerHTML = "<b>7 de 7 sellos.</b> Tu premio está listo para la siguiente compra.";
+    } else {
+      var faltan = META - actual.sellos;
+      $("conteo").innerHTML = "<b>" + actual.sellos + " de 7 sellos</b>. Te " +
+        (faltan === 1 ? "falta 1 compra" : "faltan " + faltan + " compras") + " para tu 30% de descuento.";
+    }
+
+    $("qr-folio").textContent = actual.folio;
+    var qr = $("qr"); qr.innerHTML = ""; qr.style.fontWeight = "";
+    try {
+      var codigo = codigoQR();
+      if (!codigo) throw new Error("sin generador QR");
+      var n = codigo.getModuleCount(), d = "", r, col;
+      for (r = 0; r < n; r++) for (col = 0; col < n; col++)
+        if (codigo.isDark(r, col)) d += "M" + (col + 2) + " " + (r + 2) + "h1v1h-1z";
+      qr.innerHTML = '<svg viewBox="0 0 ' + (n + 4) + " " + (n + 4) + '" width="118" height="118">' +
+        '<rect width="100%" height="100%" fill="#ffffff"/><path d="' + d + '" fill="#000000"/></svg>';
+    } catch (e) {
+      qr.textContent = actual.folio; qr.style.fontWeight = "800";
+    }
+
+    var cupon = $("cupon");
+    if (actual.sellos >= META){
+      cupon.className = "cupon visible";
+      $("cupon-codigo").textContent = "PREMIO-" + actual.folio;
+      calcular();
+    } else cupon.className = "cupon";
+
+    /* Con la tarjeta generada, el botón de comprobante queda habilitado
+       y enlazado al WhatsApp que lo recibe, con los datos del cliente. */
+    $("btn-comprobante").href =
+      "https://wa.me/" + WA_COMPROBANTE + "?text=" + encodeURIComponent(textoComprobante());
+    $("comprobante-hint").textContent =
+      "Abre directo el chat de WhatsApp al " +
+      normWA(WA_COMPROBANTE).replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3") +
+      " con tu nombre, tu número y tu folio ya escritos, para que el negocio te registre. " +
+      "La imagen de tu tarjeta se descarga para adjuntarla en ese mismo chat.";
+    prepararComprobante();
+    pintarHistorial();
+  }
+
+
+  function pintarHistorial(){
+    var ul = $("historial"); if (!ul) return; ul.innerHTML = "";
+    if (!actual){
+      ul.innerHTML = '<li class="vacio" style="border:0">Ingresa el número del cliente para ver sus movimientos.</li>';
+      return;
+    }
+    var items = [];
+    pendientes.filter(function(p){ return p.wa === actual.wa; }).forEach(function(p){
+      items.push({ texto: p.texto + " (enviado, pendiente de reflejarse)", cuando: p.cuando, pendiente: true });
+    });
+    movimientos.filter(function(m){
+      return normWA(m.whatsapp) === actual.wa || (m.folio && m.folio === actual.folio);
+    }).slice().reverse().forEach(function(m){
+      var txt = [m.tipo, m.detalle].filter(Boolean).join(" · ");
+      if (m["sellos despues"]) txt += " · Sellos: " + m["sellos despues"];
+      items.push({ texto: txt || "Movimiento", cuando: m.fecha || "" });
+    });
+    if (!items.length){
+      ul.innerHTML = '<li class="vacio" style="border:0">Sin movimientos todavía' +
+        (actual.fecha ? ". Registro: " + actual.fecha + "." : ".") + "</li>";
+      return;
+    }
+    items.forEach(function(it){
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.textContent = it.texto;
+      if (it.pendiente) a.className = "pendiente";
+      var b = document.createElement("span"); b.textContent = it.cuando;
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  function ahora(){
+    return new Date().toLocaleString("es-MX", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"});
+  }
+
+  /* Revisa la hoja unas veces por si el movimiento ya se reflejó. */
+  function esperarReflejo(wa, condicion, intentos){
+    var n = intentos || 6;
+    function paso(k){
+      return espera(2500).then(cargarHoja).then(function(){
+        var c = buscarPorWA(wa);
+        if (c && condicion(c)) return c;
+        if (k < n) return paso(k + 1);
+        return null;
+      }).catch(function(){ return null; });
+    }
+    return paso(1);
+  }
+
+  /* ---------- Registro / apertura ---------- */
+  function abrirORegistrar(nombre, wa){
+    if (ocupado) return;
+    ocultarCompartirSello();
+    var btn = $("btn-registro"), textoBtn = btn.textContent;
+    var etapa = "conexion";
+    setOcupado(true, btn, "Abriendo tu tarjeta…");
+    cargarHoja().then(function(){
+      var existente = buscarPorWA(wa);
+      if (existente){
+        actual = existente;
+        pendientes = pendientes.filter(function(p){ return !(p.wa === wa && p.tipo === "Registro"); });
+        pintar();
+        mostrar($("msg-registro"), "warn",
+          "Ya tienes tarjeta (" + existente.folio + "). Se abrió la misma, con " +
+          existente.sellos + " sello" + (existente.sellos === 1 ? "" : "s") + ".");
+        return null;
+      }
+      var yaEnviado = pendientes.some(function(p){ return p.wa === wa && p.tipo === "Registro"; });
+      if (yaEnviado && actual && actual.wa === wa){
+        pintar();
+        mostrar($("msg-registro"), "warn",
+          "Tu registro ya se envió (" + actual.folio + ") y está por confirmarse. " +
+          "Toca «Actualizar mis sellos» en unos momentos; no hace falta registrarte otra vez.");
+        return null;
+      }
+      var folio = siguienteFolio();
+      etapa = "envio";
+      setOcupado(true, btn, "Enviando registro…");
+      return enviarMovimiento(nombre, wa, "Registro", "Folio asignado " + folio + " · Registro desde la página")
+        .then(function(){
+          etapa = "confirmacion";
+          actual = { folio: folio, nombre: nombre, wa: wa, sellos: 0, premios: 0, fecha: "", ultimo: "", pendiente: true };
+          pendientes.push({ wa: wa, tipo: "Registro", texto: "Registro " + folio, cuando: ahora() });
+          pintar();
+          mostrar($("msg-registro"), "warn",
+            "Registro enviado para " + nombre + " (" + folio + "). Confirmando tu tarjeta…");
+          return esperarReflejo(wa, function(){ return true; }).then(function(c){
+            if (c){
+              actual = c;
+              pendientes = pendientes.filter(function(p){ return p.wa !== wa; });
+              pintar();
+              mostrar($("msg-registro"), "ok",
+                "¡Listo, " + c.nombre + "! Tu tarjeta " + c.folio + " quedó registrada con " + c.sellos + " sellos.");
+            } else {
+              mostrar($("msg-registro"), "warn",
+                "Registro enviado (" + folio + "). Tu tarjeta ya se ve aquí; la confirmación puede " +
+                "tardar unos momentos. Toca «Actualizar mis sellos» para confirmarla.");
+            }
+          });
+        });
+    }).catch(function(){
+      if (etapa === "envio"){
+        mostrar($("msg-registro"), "err",
+          "No se pudo enviar tu registro. Revisa tu internet e inténtalo de nuevo.");
+      } else if (etapa === "confirmacion"){
+        mostrar($("msg-registro"), "warn",
+          "Tu registro se envió y tu tarjeta ya se ve aquí. Toca «Actualizar mis sellos» para confirmarla.");
+      } else {
+        mostrar($("msg-registro"), "err",
+          "No se pudo conectar. Revisa tu internet e inténtalo de nuevo; no se envió ningún registro.");
+      }
+    }).then(function(){ setOcupado(false, btn, textoBtn); });
+  }
+
+  /* Vista del negocio: el cliente ya se registró; el negocio solo ingresa
+     su número para abrir su tarjeta y sumarle el sello. Aquí no se crea
+     ningún registro nuevo. */
+  function abrirTarjetaCliente(wa){
+    if (ocupado) return;
+    ocultarCompartirSello();
+    var btn = $("btn-registro"), textoBtn = btn.textContent;
+    setOcupado(true, btn, "Buscando al cliente…");
+    cargarHoja().then(function(){
+      var cliente = buscarPorWA(wa);
+      if (!cliente){
+        actual = null;
+        pintar();
+        mostrar($("msg-registro"), "warn",
+          "Ese número no tiene registro todavía. Pide al cliente que se registre primero con su nombre y su WhatsApp.");
+        return;
+      }
+      actual = cliente;
+      pintar();
+      mostrar($("msg-registro"), "ok",
+        "Tarjeta de " + cliente.nombre + " (" + cliente.folio + ") abierta: lleva " +
+        cliente.sellos + " de 7 sellos." +
+        (claveNegocio ? " Ahora suma el sello en la vista del negocio." :
+                        " Entra con la clave en la vista del negocio para sumarle el sello."));
+      if (claveNegocio) $("negocio").scrollIntoView({ behavior: "auto", block: "start" });
+    }).catch(function(){
+      mostrar($("msg-registro"), "err",
+        "No se pudo conectar. Revisa tu internet e inténtalo de nuevo.");
+    }).then(function(){ setOcupado(false, btn, textoBtn); });
+  }
+
+  $("form-registro").addEventListener("submit", function(e){
+    e.preventDefault();
+    var wa = normWA($("whatsapp").value);
+    if (modoNegocio){
+      if (wa.length !== 10){ mostrar($("msg-registro"), "err", "El número del cliente debe tener 10 dígitos."); return; }
+      abrirTarjetaCliente(wa);
+      return;
+    }
+    var nombre = $("nombre").value.trim();
+    if (!nombre){ mostrar($("msg-registro"), "err", "Escribe tu nombre."); return; }
+    if (wa.length !== 10){ mostrar($("msg-registro"), "err", "El WhatsApp debe tener 10 dígitos."); return; }
+    abrirORegistrar(nombre, wa);
+  });
+
+
+  /* Al tocar «Enviar comprobante de registro» el enlace abre directo
+     el chat de WhatsApp del negocio (en la prueba, el número de
+     Héctor), con el nombre, el WhatsApp y el folio del cliente ya
+     escritos en el mensaje: sin menú de compartir y sin elegir otro
+     destinatario. WhatsApp no permite adjuntar la imagen desde el
+     enlace, así que aquí solo se descarga la imagen de la tarjeta
+     para adjuntarla en ese mismo chat; el enlace sigue su curso y
+     abre el chat directo. */
+  $("btn-comprobante").addEventListener("click", function(){
+    if (!actual || !comprobanteURL) return;
+    var a = document.createElement("a");
+    a.href = comprobanteURL;
+    a.download = comprobanteNombre || ("comprobante-" + actual.folio + ".png");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  $("btn-actualizar").addEventListener("click", function(){
+    if (!actual || ocupado) return;
+    var btn = $("btn-actualizar"), textoBtn = btn.textContent, wa = actual.wa;
+    var sellosPrevios = actual.sellos, premiosPrevios = actual.premios;
+    setOcupado(true, btn, "Actualizando…");
+    /* La hoja puede tardar unos segundos en reflejar un movimiento recién
+       enviado: se reintenta la lectura si la tarjeta aún no aparece o si
+       sigue con el conteo anterior, antes de darlo por actualizado. */
+    function intento(k){
+      return cargarHoja().then(function(){
+        var c = buscarPorWA(wa);
+        var reflejado = c && (c.sellos !== sellosPrevios || c.premios !== premiosPrevios);
+        if (reflejado) return c;
+        if (k < 4) return espera(2000).then(function(){ return intento(k + 1); });
+        return c;
+      });
+    }
+    intento(1).then(function(c){
+      if (c){
+        var antes = actual.sellos;
+        actual = c;
+        pendientes = pendientes.filter(function(p){
+          if (p.wa !== c.wa) return true;
+          if (p.tipo === "Registro") return false;
+          if (p.tipo === "Sello") return !(c.sellos > (p.sellosAntes || 0));
+          if (p.tipo === "Canje") return !(c.premios > (p.premiosAntes || 0));
+          return true;
+        });
+        pintar();
+        mostrar($("msg-registro"), "ok",
+          "Tu tarjeta está actualizada: " + c.sellos + " de 7 sellos" +
+          (c.sellos !== antes ? " (antes " + antes + ")." : "."));
+      } else {
+        mostrar($("msg-registro"), "warn",
+          "Tu registro todavía no aparece. Espera unos momentos y vuelve a actualizar.");
+      }
+    }).catch(function(){
+      mostrar($("msg-registro"), "err", "No se pudo actualizar. Revisa tu internet e inténtalo de nuevo.");
+    }).then(function(){ setOcupado(false, btn, textoBtn); });
+  });
+
+  /* ---------- Vista del negocio: oculta para el cliente, solo con clave ----------
+     El cliente no ve ningún botón. El negocio la abre de dos formas:
+     agregando #negocio al final del enlace, o tocando 5 veces seguidas
+     el nombre MIX STYLE de arriba. */
+  /* Al abrir la vista del negocio, el formulario de arriba deja de ser el
+     registro del cliente (nombre y teléfono) y pasa a pedir solo el
+     número del cliente a sumar el sello. Al bloquearla, vuelve a ser el
+     registro del cliente. */
+  function aplicarModoNegocio(activo){
+    modoNegocio = activo;
+    if (!activo) ocultarCompartirSello();
+    $("label-nombre").hidden = activo;
+    $("nombre").hidden = activo;
+    /* El comprobante lo envía el cliente al registrarse; en la vista
+       del negocio no se muestra. */
+    $("comprobante-box").hidden = activo;
+    if (activo){
+      $("h-cliente").textContent = "Ingresa el número del cliente a sumar el sello";
+      $("hint-cliente").textContent = "El cliente ya cuenta con su registro. Escribe su WhatsApp de 10 dígitos para abrir su tarjeta y sumarle su sello.";
+      $("label-whatsapp").textContent = "Número del cliente (WhatsApp, 10 dígitos)";
+      $("btn-registro").textContent = "Abrir tarjeta del cliente";
+    } else {
+      $("h-cliente").textContent = "Tu tarjeta de lealtad";
+      $("hint-cliente").textContent = "Regístrate con tu nombre y tu WhatsApp, o abre tu tarjeta si ya estás registrado. Tu WhatsApp es tu tarjeta: ahí se guardan tus sellos.";
+      $("label-whatsapp").textContent = "WhatsApp (10 dígitos)";
+      $("btn-registro").textContent = "Crear o abrir mi tarjeta";
+    }
+    limpiar($("msg-registro"));
+  }
+  function mostrarNegocio(){
+    aplicarModoNegocio(true);
+    var sec = $("negocio");
+    sec.hidden = false;
+    sec.scrollIntoView({ behavior: "auto", block: "start" });
+    if (!claveNegocio){
+      try { $("clave").focus({ preventScroll: true }); }
+      catch (e) { $("clave").focus(); }
+    }
+  }
+  if (window.location.hash === "#negocio") mostrarNegocio();
+  window.addEventListener("hashchange", function(){
+    if (window.location.hash === "#negocio") mostrarNegocio();
+  });
+  /* 5 toques en MIX STYLE abren el acceso. Cuenta toda la cabecera y
+     también el MIX STYLE de la tarjeta; la línea dorada crece con cada
+     toque para que se vea que sí está contando. */
+  var toquesMarca = 0, ultimoToque = 0, timerMarca = null;
+  function toqueMarca(){
+    var ahoraMs = Date.now();
+    toquesMarca = (ahoraMs - ultimoToque > 4000) ? 1 : toquesMarca + 1;
+    ultimoToque = ahoraMs;
+    var rule = document.querySelector(".rule");
+    if (rule) rule.style.width = (120 + toquesMarca * 36) + "px";
+    if (timerMarca) clearTimeout(timerMarca);
+    timerMarca = setTimeout(function(){
+      toquesMarca = 0;
+      if (rule) rule.style.width = "";
+    }, 4000);
+    if (toquesMarca >= 5){
+      toquesMarca = 0;
+      if (timerMarca) clearTimeout(timerMarca);
+      if (rule) rule.style.width = "";
+      mostrarNegocio();
+    }
+  }
+  document.querySelector("header").addEventListener("click", toqueMarca);
+  var tBrand = document.querySelector(".t-brand");
+  if (tBrand) tBrand.addEventListener("click", toqueMarca);
+
+  $("btn-entrar").addEventListener("click", function(){
+    if (ocupado) return;
+    var clave = $("clave").value.trim();
+    if (!clave){ mostrar($("msg-login"), "err", "Escribe la clave del negocio."); return; }
+    var btn = $("btn-entrar"), textoBtn = btn.textContent;
+    setOcupado(true, btn, "Verificando clave…");
+    leerClave().then(function(claveHoja){
+      if (!claveHoja) throw new Error("sin-clave");
+      if (clave !== claveHoja){
+        mostrar($("msg-login"), "err", "Clave incorrecta.");
+        return;
+      }
+      claveNegocio = clave;
+      $("clave").value = "";
+      limpiar($("msg-login"));
+      $("negocio-login").hidden = true;
+      $("negocio-panel").hidden = false;
+      pintarHistorial();
+      if (!actual){
+        $("h-cliente").scrollIntoView({ behavior: "auto", block: "start" });
+        try { $("whatsapp").focus({ preventScroll: true }); }
+        catch (e) { $("whatsapp").focus(); }
+      }
+    }).catch(function(){
+      mostrar($("msg-login"), "err", "No se pudo verificar la clave. Revisa tu internet e inténtalo de nuevo.");
+    }).then(function(){ setOcupado(false, btn, textoBtn); });
+  });
+
+  $("btn-bloquear").addEventListener("click", function(){
+    claveNegocio = null;
+    $("negocio-panel").hidden = true;
+    $("negocio-login").hidden = false;
+    $("negocio").hidden = true;
+    aplicarModoNegocio(false);
+    $("h-cliente").scrollIntoView({ behavior: "auto", block: "start" });
+    if (window.location.hash === "#negocio" && window.history && history.replaceState){
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    limpiar($("msg-negocio"));
+  });
+
+  function accionNegocio(tipo){
+    if (ocupado) return;
+    if (!claveNegocio){ mostrar($("msg-negocio"), "err", "Entra primero con la clave del negocio."); return; }
+    if (!actual){
+      mostrar($("msg-negocio"), "err", "Primero ingresa arriba el número del cliente a sumar el sello.");
+      $("h-cliente").scrollIntoView({ behavior: "auto", block: "start" });
+      try { $("whatsapp").focus({ preventScroll: true }); }
+      catch (e) { $("whatsapp").focus(); }
+      return;
+    }
+    var btn = $(tipo === "Sello" ? "btn-sello" : "btn-canje"), textoBtn = btn.textContent;
+    var etapa = "conexion";
+    setOcupado(true, btn, "Verificando clave…");
+    Promise.all([leerClave(), cargarHoja()]).then(function(res){
+      if (!res[0] || res[0] !== claveNegocio){
+        claveNegocio = null;
+        $("negocio-panel").hidden = true;
+        $("negocio-login").hidden = false;
+        mostrar($("msg-login"), "err", "La clave cambió. Vuelve a entrar con la clave actual.");
+        return null;
+      }
+      var enHoja = buscarPorWA(actual.wa);
+      if (enHoja){ actual = enHoja; pintar(); }
+      if (tipo === "Sello" && actual.sellos >= META){
+        mostrar($("msg-negocio"), "warn", "Esta tarjeta ya tiene 7 sellos y su premio listo. Primero canjéalo; después empieza a sumar de nuevo.");
+        return null;
+      }
+      if (tipo === "Canje" && actual.sellos < META){
+        mostrar($("msg-negocio"), "warn", "Todavía no hay premio que canjear: lleva " + actual.sellos + " de 7 sellos.");
+        return null;
+      }
+      var yaEnviado = pendientes.some(function(p){ return p.wa === actual.wa && p.tipo === tipo; });
+      if (yaEnviado){
+        mostrar($("msg-negocio"), "warn",
+          "Ese movimiento ya se envió y está por reflejarse. Actualiza la tarjeta antes de enviarlo otra vez.");
+        return null;
+      }
+      var sellosAntes = actual.sellos, premiosAntes = actual.premios;
+      var detalle = tipo === "Sello"
+        ? "1 sello por compra · Folio " + actual.folio + " · Sellos antes: " + sellosAntes
+        : "Premio 30% (tope $500) · Folio " + actual.folio + " · Código PREMIO-" + actual.folio;
+      /* El nuevo movimiento deja atrás la confirmación anterior: su
+         imagen deja de ofrecerse hasta que este se confirme. */
+      ocultarCompartirSello();
+      etapa = "envio";
+      setOcupado(true, btn, "Enviando movimiento…");
+      return enviarMovimiento(actual.nombre, actual.wa, tipo, detalle).then(function(){
+        etapa = "confirmacion";
+        pendientes.push({ wa: actual.wa, tipo: tipo, texto: tipo + " · " + actual.folio, cuando: ahora(),
+                          sellosAntes: sellosAntes, premiosAntes: premiosAntes });
+        pintar();
+        mostrar($("msg-negocio"), "warn",
+          (tipo === "Sello" ? "Sello enviado" : "Canje enviado") + ". Confirmando…");
+        return esperarReflejo(actual.wa, function(c){
+          return tipo === "Sello" ? c.sellos > sellosAntes
+                                  : (c.sellos < META || c.premios > premiosAntes);
+        }).then(function(c){
+          if (c){
+            actual = c;
+            pendientes = pendientes.filter(function(p){ return p.wa !== c.wa; });
+            pintar();
+            mostrar($("msg-negocio"), "ok", tipo === "Sello"
+              ? "Sello confirmado. " + c.nombre + " lleva " + c.sellos + " de 7" +
+                (c.sellos >= META ? ". Premio desbloqueado: 30% en la siguiente compra, hasta $500." : ".")
+              : "Canje confirmado. La tarjeta volvió a " + c.sellos + " sellos para juntar de nuevo.");
+            /* Con el sello ya confirmado se habilita compartir solo la
+               imagen de la confirmación, para que el negocio elija el
+               número del cliente y se la envíe. */
+            if (tipo === "Sello") mostrarCompartirSello(c);
+          } else {
+            mostrar($("msg-negocio"), "warn",
+              (tipo === "Sello" ? "Sello enviado" : "Canje enviado") +
+              ", pero todavía no se refleja. Se verá en la tarjeta en unos momentos; no lo envíes otra vez.");
+          }
+        });
+      });
+    }).catch(function(){
+      if (etapa === "envio"){
+        mostrar($("msg-negocio"), "err", "No se pudo enviar el movimiento. Revisa tu internet e inténtalo de nuevo.");
+      } else if (etapa === "confirmacion"){
+        mostrar($("msg-negocio"), "warn", "El movimiento se envió. Actualiza la tarjeta en unos momentos para verlo reflejado.");
+      } else {
+        mostrar($("msg-negocio"), "err", "No se pudo verificar la clave (sin conexión). No se envió ningún movimiento.");
+      }
+    }).then(function(){ setOcupado(false, btn, textoBtn); });
+  }
+
+  $("btn-sello").addEventListener("click", function(){ accionNegocio("Sello"); });
+  $("btn-canje").addEventListener("click", function(){ accionNegocio("Canje"); });
+
+  /* Compartir solo la imagen de sello confirmado: sin texto y sin la
+     tarjeta de arriba. El menú de compartir deja al negocio elegir el
+     número del cliente; si el celular no lo permite, la imagen se
+     descarga para adjuntarla en ese chat. */
+  $("btn-compartir-sello").addEventListener("click", function(){
+    if (!selloConfirmado) return;
+    if (selloImgBlob && navigator.share && typeof File !== "undefined"){
+      var archivo = new File([selloImgBlob], selloImgNombre || "sello-confirmado.png",
+                             { type: "image/png" });
+      if (!navigator.canShare || navigator.canShare({ files: [archivo] })){
+        navigator.share({ files: [archivo] }).catch(function(e){
+          if (e && e.name === "AbortError") return;
+          descargarSelloConfirmado();
+          $("sello-compartir-hint").textContent =
+            "No se abrió el menú de compartir: la imagen se descargó para adjuntarla en el chat del cliente.";
+        });
+        return;
+      }
+    }
+    descargarSelloConfirmado();
+    $("sello-compartir-hint").textContent =
+      "La imagen se descargó para adjuntarla en el chat de WhatsApp del cliente.";
+  });
+
+  function calcular(){
+    var monto = parseFloat($("monto").value) || 0;
+    var desc = Math.min(monto * PCT, TOPE);
+    $("c-compra").textContent = fmt(monto);
+    $("c-desc").textContent = "−" + fmt(desc) + (monto * PCT > TOPE ? " (tope)" : "");
+    $("c-total").textContent = fmt(monto - desc);
+  }
+  $("monto").addEventListener("input", calcular);
+
+
+  /* Con la tarjeta abierta, la página se sincroniza sola cada 15 segundos:
+     si el negocio suma un sello desde otro celular, aquí se refleja sin
+     tocar «Actualizar mis sellos». */
+  setInterval(function(){
+    if (!actual || ocupado || document.hidden) return;
+    var wa = actual.wa;
+    cargarHoja().then(function(){
+      if (!actual || actual.wa !== wa || ocupado) return;
+      var c = buscarPorWA(wa);
+      if (!c) return;
+      if (c.sellos === actual.sellos && c.premios === actual.premios &&
+          c.folio === actual.folio && !actual.pendiente) return;
+      actual = c;
+      pendientes = pendientes.filter(function(p){
+        if (p.wa !== c.wa) return true;
+        if (p.tipo === "Registro") return false;
+        if (p.tipo === "Sello") return !(c.sellos > (p.sellosAntes || 0));
+        if (p.tipo === "Canje") return !(c.premios > (p.premiosAntes || 0));
+        return true;
+      });
+      pintar();
+    }).catch(function(){ /* se reintenta en el siguiente ciclo */ });
+  }, 15000);
+
+  pintar();
+  cargarHoja().then(function(){ pintar(); }).catch(function(){ /* estado ya marcado */ });
+})();
+</script>
+</body>
+</html>
